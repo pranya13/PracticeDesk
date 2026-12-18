@@ -1,0 +1,12 @@
+services:
+  desk:
+    build: .
+    ports: ["7860:7860"]
+    environment:
+      DATA_DIR: /data
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      SECURE_COOKIE: ${SECURE_COOKIE:-0}
+    volumes:
+      - desk_data:/data
+volumes:
+  desk_data:
